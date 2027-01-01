@@ -18,15 +18,37 @@
     <meta property="og:description" content="Robert Larson — Technology, data, privacy, and software development.">
     <meta name="twitter:card" content="summary">
 
+    <meta name="theme-color" content="#0e1a38">
+
     <style>
         :root {
-            --background: #fafaf9;
+            color-scheme: light dark;
+            --background: #f7f9fc;
             --surface: #ffffff;
-            --text: #292524;
-            --muted: #78716c;
+            --text: #14203a;
+            --muted: #56627a;
             --accent: #2563eb;
-            --border: #e7e5e4;
-            --max-width: 960px;
+            --border: #dde4ef;
+            --hero: #0e1a38;
+            --hill-1: #1d3470;
+            --hill-2: #2850b4;
+            --shadow: 0 14px 34px rgba(20, 32, 58, 0.12);
+            --max-width: 1080px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --background: #0d1424;
+                --surface: #151f35;
+                --text: #e8edf7;
+                --muted: #a3aec4;
+                --accent: #8ab0ff;
+                --border: #28344f;
+                --hero: #0a1020;
+                --hill-1: #152650;
+                --hill-2: #1d3b86;
+                --shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+            }
         }
 
         * {
@@ -55,204 +77,353 @@
             text-decoration: underline;
         }
 
+        a:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 4px;
+            border-radius: 4px;
+        }
+
         .container {
             max-width: var(--max-width);
             margin: 0 auto;
             padding: 0 28px;
         }
 
+        /* Hero */
         header {
-            padding: 100px 0 65px;
+            position: relative;
+            overflow: hidden;
+            padding: 110px 0 250px;
+            background: var(--hero);
+            color: #ffffff;
         }
 
         header h1 {
             margin: 0;
-            font-size: clamp(2.8rem, 7vw, 4.5rem);
-            letter-spacing: -0.055em;
-            line-height: 1.1;
-            font-weight: 750;
+            font-size: clamp(3rem, 9vw, 6rem);
+            letter-spacing: -0.025em;
+            line-height: 1;
+            font-weight: 800;
         }
 
         .tagline {
-            margin: 22px 0 10px;
-            font-size: 1.3rem;
-            color: var(--muted);
-            font-weight: 400;
+            margin: 24px 0 14px;
+            font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+            font-weight: 600;
+            color: #ffcb6b;
         }
 
         .intro {
-            max-width: 680px;
-            font-size: 1.05rem;
-            color: var(--muted);
+            max-width: 600px;
+            margin: 0;
+            font-size: 1.08rem;
+            color: #c9d4ec;
         }
 
+        .hero-art {
+            position: absolute;
+            left: 0;
+            bottom: -1px;
+            width: 100%;
+            height: 220px;
+        }
+
+        /* Navigation */
         nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 26px;
-            padding: 18px 0;
-            border-top: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--background);
             border-bottom: 1px solid var(--border);
+        }
+
+        nav .container {
+            display: flex;
+            gap: 32px;
         }
 
         nav a {
+            padding: 16px 0;
             color: var(--text);
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             font-weight: 600;
         }
 
+        nav a:hover {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* Sections */
         section {
-            padding: 65px 0;
+            display: grid;
+            grid-template-columns: 5fr 8fr;
+            gap: 28px 56px;
+            padding: 84px 0;
             border-bottom: 1px solid var(--border);
+            scroll-margin-top: 56px;
+        }
+
+        #projects {
+            grid-template-columns: 1fr;
         }
 
         .section-label {
-            margin: 0 0 28px;
-            color: var(--muted);
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.13em;
-            text-transform: uppercase;
+            margin: 0 0 12px;
+            color: var(--accent);
+            font-size: 0.88rem;
+            font-weight: 600;
         }
 
         h2 {
-            margin: 0 0 20px;
-            font-size: 2rem;
-            letter-spacing: -0.035em;
+            margin: 0;
+            font-size: clamp(1.75rem, 3.5vw, 2.3rem);
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            text-wrap: balance;
         }
 
         .about-text {
-            max-width: 760px;
-            font-size: 1.05rem;
+            margin: 0;
+            font-size: 1.08rem;
         }
 
+        .about-text p {
+            margin: 0 0 18px;
+        }
+
+        .about-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Projects */
         .projects {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
+            gap: 24px;
         }
 
         .project {
+            position: relative;
             display: flex;
             flex-direction: column;
+            overflow: hidden;
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 28px;
+            border-radius: 16px;
             transition: transform 0.2s, box-shadow 0.2s;
         }
 
         .project:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .project-art {
+            display: block;
+            width: 100%;
+            aspect-ratio: 320 / 180;
+        }
+
+        .project-body {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 24px 26px 26px;
         }
 
         .project h3 {
             margin: 0 0 10px;
             font-size: 1.35rem;
+            line-height: 1.3;
+            letter-spacing: -0.015em;
         }
 
         .project p {
             margin: 0 0 18px;
             color: var(--muted);
-            font-size: 0.95rem;
+            font-size: 0.96rem;
         }
 
         .project .meta {
             margin-top: auto;
-            padding-top: 12px;
             color: var(--muted);
-            font-size: 0.78rem;
+            font-size: 0.82rem;
         }
 
         .project-link {
-            display: inline-block;
             margin-top: 12px;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
         }
 
+        /* Makes the whole card clickable */
+        .project-link::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+        }
+
+        .nowrap {
+            white-space: nowrap;
+        }
+
+        /* Experience */
         .experience-list {
             display: grid;
-            gap: 28px;
+            gap: 30px;
         }
 
         .experience-item {
             display: grid;
-            grid-template-columns: 180px 1fr;
-            gap: 25px;
+            grid-template-columns: 190px 1fr;
+            gap: 24px;
+        }
+
+        .experience-item + .experience-item {
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
         }
 
         .experience-item .date {
             color: var(--muted);
-            font-size: 0.9rem;
+            font-size: 0.92rem;
+            line-height: 1.9;
         }
 
         .experience-item h3 {
-            margin: 0 0 5px;
-            font-size: 1.1rem;
+            margin: 0 0 6px;
+            font-size: 1.15rem;
         }
 
         .experience-item p {
             margin: 0;
             color: var(--muted);
-            font-size: 0.95rem;
         }
 
+        /* Interests */
         .interests {
             display: flex;
             flex-wrap: wrap;
+            align-content: flex-start;
             gap: 10px;
         }
 
         .interest {
-            padding: 7px 14px;
+            padding: 8px 16px;
             border: 1px solid var(--border);
             border-radius: 30px;
             background: var(--surface);
-            font-size: 0.85rem;
-            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        /* Contact */
+        #contact {
+            border-bottom: 0;
         }
 
         .contact-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 25px;
-            margin-top: 25px;
+            gap: 14px;
+            margin-top: 26px;
         }
 
         .contact-links a {
+            padding: 12px 22px;
+            border-radius: 10px;
+            background: #2563eb;
+            color: #ffffff;
             font-weight: 600;
         }
 
+        .contact-links a:hover {
+            background: #1d4fc4;
+            text-decoration: none;
+        }
+
         footer {
-            padding: 35px 0 55px;
+            padding: 30px 0 50px;
+            border-top: 1px solid var(--border);
             color: var(--muted);
-            font-size: 0.85rem;
+            font-size: 0.88rem;
         }
 
         @media (max-width: 860px) {
+            section {
+                grid-template-columns: 1fr;
+                padding: 64px 0;
+            }
+
             .projects {
                 grid-template-columns: 1fr;
+            }
+
+            .project {
+                flex-direction: row;
+            }
+
+            .project-art {
+                flex: 0 0 38%;
+                width: 38%;
+                aspect-ratio: auto;
             }
         }
 
         @media (max-width: 650px) {
+            .container {
+                padding: 0 20px;
+            }
+
             header {
-                padding: 70px 0 45px;
+                padding: 72px 0 190px;
+            }
+
+            .hero-art {
+                height: 170px;
+            }
+
+            nav .container {
+                justify-content: space-between;
+                gap: 8px;
+            }
+
+            nav a {
+                font-size: 0.84rem;
+            }
+
+            section {
+                padding: 52px 0;
+            }
+
+            .project {
+                flex-direction: column;
+            }
+
+            .project-art {
+                flex: none;
+                width: 100%;
+                aspect-ratio: 320 / 180;
             }
 
             .experience-item {
                 grid-template-columns: 1fr;
-                gap: 5px;
+                gap: 4px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
             }
 
-            section {
-                padding: 48px 0;
+            .project {
+                transition: none;
             }
 
-            nav {
-                gap: 18px;
+            .project:hover {
+                transform: none;
             }
         }
     </style>
@@ -260,9 +431,8 @@
 
 <body>
 
-<div class="container">
-
-    <header>
+<header>
+    <div class="container">
         <h1>Robert Larson</h1>
         <p class="tagline">
             Technology. Data. Privacy. Problem Solving.
@@ -273,19 +443,32 @@
             experience. Part technologist, part analyst, part
             perpetual tinkerer.
         </p>
-    </header>
+    </div>
+    <svg class="hero-art" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <circle cx="885" cy="82" r="58" fill="#ffcb6b"/>
+        <path d="M0 150 L120 128 L240 140 L360 96 L480 118 L600 84 L720 120 L840 92 L960 124 L1080 88 L1200 108 L1320 60 L1440 82 V220 H0Z" style="fill: var(--hill-1)"/>
+        <path d="M0 186 L160 172 L300 182 L440 146 L580 166 L740 136 L880 164 L1020 140 L1180 158 L1300 122 L1440 134 V220 H0Z" style="fill: var(--hill-2)"/>
+        <path d="M0 206 L200 198 L380 204 L560 184 L720 194 L900 176 L1100 192 L1280 170 L1440 178 V220 H0Z" style="fill: var(--background)"/>
+    </svg>
+</header>
 
-    <nav>
+<nav>
+    <div class="container">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#interests">Interests</a>
         <a href="#contact">Contact</a>
-    </nav>
+    </div>
+</nav>
+
+<div class="container">
 
     <section id="about">
-        <p class="section-label">01 / About</p>
-        <h2>Curious by nature. Analytical by training.</h2>
+        <div class="section-head">
+            <p class="section-label">01 / About</p>
+            <h2>Curious by nature. Analytical by training.</h2>
+        </div>
 
         <div class="about-text">
             <p>
@@ -318,68 +501,116 @@
     </section>
 
     <section id="projects">
-        <p class="section-label">02 / Selected Projects</p>
-        <h2>Things I've built.</h2>
+        <div class="section-head">
+            <p class="section-label">02 / Selected Projects</p>
+            <h2>Things I've built.</h2>
+        </div>
 
         <div class="projects">
 
             <article class="project">
-                <h3>Runway</h3>
-                <p>
-                    A privacy-first personal cash-flow forecasting
-                    application. Plan ahead, understand your financial
-                    runway, and make better decisions without connecting
-                    your bank accounts or surrendering your data.
-                </p>
-                <div class="meta">
-                    Android · Personal Finance · Privacy-First Design
+                <svg class="project-art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <rect width="320" height="180" fill="#0f766e"/>
+                    <path d="M0 92 H320 V180 H0Z" fill="#115e59"/>
+                    <path d="M146 92 H174 L250 180 H70Z" fill="#134e4a"/>
+                    <path d="M159 98 h2 l1 10 h-4Z M157 116 h6 l1 16 h-8Z M155 142 h10 l2 26 h-14Z" fill="#ffffff"/>
+                    <g fill="#fde68a">
+                        <circle cx="138" cy="98" r="2"/><circle cx="124" cy="114" r="2.5"/><circle cx="104" cy="137" r="3.2"/><circle cx="78" cy="167" r="4"/>
+                        <circle cx="182" cy="98" r="2"/><circle cx="196" cy="114" r="2.5"/><circle cx="216" cy="137" r="3.2"/><circle cx="242" cy="167" r="4"/>
+                    </g>
+                    <path d="M40 74 L88 60 L128 68 L176 42 L216 50 L268 22" fill="none" stroke="#99f6e4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="268" cy="22" r="7" fill="#ffffff"/>
+                </svg>
+                <div class="project-body">
+                    <h3>Runway</h3>
+                    <p>
+                        A privacy-first personal cash-flow forecasting
+                        application. Plan ahead, understand your financial
+                        runway, and make better decisions without connecting
+                        your bank accounts or surrendering your data.
+                    </p>
+                    <div class="meta">
+                        Android · Personal Finance · Privacy-First Design
+                    </div>
+                    <a class="project-link"
+                       href="https://rglarson13.github.io/runway-site/">
+                        Explore Runway →
+                    </a>
                 </div>
-                <a class="project-link"
-                   href="https://rglarson13.github.io/runway-site/">
-                    Explore Runway →
-                </a>
             </article>
 
             <article class="project">
-                <h3>Horizon</h3>
-                <p>
-                    A personal financial planning application focused
-                    on long-term projections, net worth, and exploring
-                    how today's decisions shape tomorrow's financial
-                    picture.
-                </p>
-                <div class="meta">
-                    Android · Financial Modeling · Analytics
+                <svg class="project-art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <rect width="320" height="180" fill="#f59e5b"/>
+                    <circle cx="160" cy="112" r="74" fill="#fbbf77"/>
+                    <circle cx="160" cy="112" r="46" fill="#fff1d6"/>
+                    <path d="M0 112 H320 V180 H0Z" fill="#5b2a86"/>
+                    <path d="M116 122 H204 M128 134 H192 M140 146 H180 M150 158 H170" stroke="#fbbf77" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M24 104 C90 100 130 88 166 68" fill="none" stroke="#5b2a86" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M166 68 C210 44 250 28 296 20 M166 68 C214 56 254 50 296 48 M166 68 C214 68 254 72 296 78" fill="none" stroke="#5b2a86" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/>
+                    <circle cx="166" cy="68" r="7" fill="#5b2a86"/>
+                </svg>
+                <div class="project-body">
+                    <h3>Horizon</h3>
+                    <p>
+                        A personal financial planning application focused
+                        on long-term projections, net worth, and exploring
+                        how today's decisions shape tomorrow's financial
+                        picture.
+                    </p>
+                    <div class="meta">
+                        Android · Financial Modeling · Analytics
+                    </div>
+                    <a class="project-link"
+                       href="https://rglarson13.github.io/horizon-site/">
+                        Explore Horizon →
+                    </a>
                 </div>
-                <a class="project-link"
-                   href="https://rglarson13.github.io/horizon-site/">
-                    Explore Horizon →
-                </a>
             </article>
 
             <article class="project">
-                <h3>Splat Splat! with my Cat-Gat!</h3>
-                <p>
-                    An arcade game collection featuring a mischievous
-                    black cat and a collection of original minigames.
-                    A creative exercise in game mechanics, design,
-                    development, and a healthy dose of silliness.
-                </p>
-                <div class="meta">
-                    Android · Game Development · Creative Design
+                <svg class="project-art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <rect width="320" height="180" fill="#ffd84d"/>
+                    <g fill="#ec4899">
+                        <circle cx="66" cy="52" r="24"/><circle cx="92" cy="40" r="9"/><circle cx="42" cy="36" r="8"/><circle cx="46" cy="76" r="10"/><circle cx="86" cy="74" r="8"/><circle cx="106" cy="26" r="4"/><circle cx="28" cy="90" r="4"/>
+                    </g>
+                    <g fill="#06b6d4">
+                        <circle cx="262" cy="66" r="26"/><circle cx="234" cy="50" r="9"/><circle cx="288" cy="46" r="10"/><circle cx="286" cy="90" r="9"/><circle cx="244" cy="92" r="8"/><circle cx="302" cy="30" r="4"/><circle cx="262" cy="108" r="4"/>
+                    </g>
+                    <path d="M104 180 C98 142 102 118 110 104 L106 56 L140 82 C153 78 167 78 180 82 L214 56 L210 104 C218 118 222 142 216 180Z" fill="#18181b"/>
+                    <path d="M114 72 L116 94 L130 84Z M206 72 L204 94 L190 84Z" fill="#ec4899"/>
+                    <ellipse cx="137" cy="120" rx="14" ry="13" fill="#bef264"/><ellipse cx="183" cy="120" rx="14" ry="13" fill="#bef264"/>
+                    <ellipse cx="139" cy="120" rx="4" ry="11" fill="#18181b"/><ellipse cx="181" cy="120" rx="4" ry="11" fill="#18181b"/>
+                    <path d="M154 138 H166 L160 145Z" fill="#ec4899"/>
+                    <path d="M160 145 C159 154 148 155 145 149 M160 145 C161 154 172 155 175 149" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M122 142 L92 137 M122 149 L93 153 M198 142 L228 137 M198 149 L227 153" stroke="#18181b" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                <div class="project-body">
+                    <h3>Splat Splat! with my <span class="nowrap">Cat-Gat!</span></h3>
+                    <p>
+                        An arcade game collection featuring a mischievous
+                        black cat and a collection of original minigames.
+                        A creative exercise in game mechanics, design,
+                        development, and a healthy dose of silliness.
+                    </p>
+                    <div class="meta">
+                        Android · Game Development · Creative Design
+                    </div>
+                    <a class="project-link"
+                       href="https://rglarson13.github.io/splat-site/">
+                        Explore Splat Splat! →
+                    </a>
                 </div>
-                <a class="project-link"
-                   href="https://rglarson13.github.io/splat-site/">
-                    Explore Splat Splat! →
-                </a>
             </article>
 
         </div>
     </section>
 
     <section id="experience">
-        <p class="section-label">03 / Professional Background</p>
-        <h2>A little about my experience.</h2>
+        <div class="section-head">
+            <p class="section-label">03 / Professional Background</p>
+            <h2>A little about my experience.</h2>
+        </div>
 
         <div class="experience-list">
 
@@ -410,7 +641,7 @@
             <div class="experience-item">
                 <div class="date">Law & Education</div>
                 <div>
-                    <h3>Legal Practice & Teaching</h3>
+                    <h3>Legal Training & Teaching</h3>
                     <p>
                         Legal background with experience teaching
                         media law and helping students understand
@@ -423,8 +654,10 @@
     </section>
 
     <section id="interests">
-        <p class="section-label">04 / Beyond the Résumé</p>
-        <h2>Things that keep me curious.</h2>
+        <div class="section-head">
+            <p class="section-label">04 / Beyond the Résumé</p>
+            <h2>Things that keep me curious.</h2>
+        </div>
 
         <div class="interests">
             <span class="interest">Software Development</span>
@@ -439,24 +672,28 @@
     </section>
 
     <section id="contact">
-        <p class="section-label">05 / Get in Touch</p>
-        <h2>Let's connect.</h2>
+        <div class="section-head">
+            <p class="section-label">05 / Get in Touch</p>
+            <h2>Let's connect.</h2>
+        </div>
 
-        <p class="about-text">
-            Interested in working together, discussing an interesting
-            problem, or just talking technology? Find me here:
-        </p>
+        <div>
+            <p class="about-text">
+                Interested in working together, discussing an interesting
+                problem, or just talking technology? Find me here:
+            </p>
 
-        <div class="contact-links">
-            <a href="https://www.linkedin.com/in/rglarson/"
-               target="_blank" rel="noopener noreferrer">
-                LinkedIn →
-            </a>
+            <div class="contact-links">
+                <a href="https://www.linkedin.com/in/rglarson/"
+                   target="_blank" rel="noopener noreferrer">
+                    LinkedIn →
+                </a>
 
-            <a href="https://github.com/rglarson13"
-               target="_blank" rel="noopener noreferrer">
-                GitHub →
-            </a>
+                <a href="https://github.com/rglarson13"
+                   target="_blank" rel="noopener noreferrer">
+                    GitHub →
+                </a>
+            </div>
         </div>
     </section>
 
