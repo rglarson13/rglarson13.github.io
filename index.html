@@ -8,6 +8,16 @@
     <meta name="author" content="Robert Larson">
     <title>Robert Larson | Technology & Problem Solving</title>
 
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="canonical" href="https://rglarson13.github.io/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://rglarson13.github.io/">
+    <meta property="og:site_name" content="Robert Larson">
+    <meta property="og:title" content="Robert Larson | Technology &amp; Problem Solving">
+    <meta property="og:description" content="Robert Larson — Technology, data, privacy, and software development.">
+    <meta name="twitter:card" content="summary">
+
     <style>
         :root {
             --background: #fafaf9;
@@ -118,7 +128,7 @@
 
         .projects {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 22px;
         }
 
@@ -221,13 +231,15 @@
             font-size: 0.85rem;
         }
 
+        @media (max-width: 860px) {
+            .projects {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (max-width: 650px) {
             header {
                 padding: 70px 0 45px;
-            }
-
-            .projects {
-                grid-template-columns: 1fr;
             }
 
             .experience-item {
