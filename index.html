@@ -1,0 +1,464 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Robert Larson — Technology, data, privacy, and software development.">
+    <meta name="author" content="Robert Larson">
+    <title>Robert Larson | Technology & Problem Solving</title>
+
+    <style>
+        :root {
+            --background: #fafaf9;
+            --surface: #ffffff;
+            --text: #292524;
+            --muted: #78716c;
+            --accent: #2563eb;
+            --border: #e7e5e4;
+            --max-width: 960px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: Inter, -apple-system, BlinkMacSystemFont,
+                         "Segoe UI", sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        header {
+            padding: 100px 0 65px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: clamp(2.8rem, 7vw, 4.5rem);
+            letter-spacing: -0.055em;
+            line-height: 1.1;
+            font-weight: 750;
+        }
+
+        .tagline {
+            margin: 22px 0 10px;
+            font-size: 1.3rem;
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        .intro {
+            max-width: 680px;
+            font-size: 1.05rem;
+            color: var(--muted);
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 26px;
+            padding: 18px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav a {
+            color: var(--text);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        section {
+            padding: 65px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-label {
+            margin: 0 0 28px;
+            color: var(--muted);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            margin: 0 0 20px;
+            font-size: 2rem;
+            letter-spacing: -0.035em;
+        }
+
+        .about-text {
+            max-width: 760px;
+            font-size: 1.05rem;
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .project {
+            display: flex;
+            flex-direction: column;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .project:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+        }
+
+        .project h3 {
+            margin: 0 0 10px;
+            font-size: 1.35rem;
+        }
+
+        .project p {
+            margin: 0 0 18px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .project .meta {
+            margin-top: auto;
+            padding-top: 12px;
+            color: var(--muted);
+            font-size: 0.78rem;
+        }
+
+        .project-link {
+            display: inline-block;
+            margin-top: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .experience-list {
+            display: grid;
+            gap: 28px;
+        }
+
+        .experience-item {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 25px;
+        }
+
+        .experience-item .date {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .experience-item h3 {
+            margin: 0 0 5px;
+            font-size: 1.1rem;
+        }
+
+        .experience-item p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .interest {
+            padding: 7px 14px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            background: var(--surface);
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .contact-links a {
+            font-weight: 600;
+        }
+
+        footer {
+            padding: 35px 0 55px;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 70px 0 45px;
+            }
+
+            .projects {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-item {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+
+            section {
+                padding: 48px 0;
+            }
+
+            nav {
+                gap: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Robert Larson</h1>
+        <p class="tagline">
+            Technology. Data. Privacy. Problem Solving.
+        </p>
+        <p class="intro">
+            I build systems, solve complex problems, and explore the
+            intersection of technology, analytics, and the human
+            experience. Part technologist, part analyst, part
+            perpetual tinkerer.
+        </p>
+    </header>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#interests">Interests</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section id="about">
+        <p class="section-label">01 / About</p>
+        <h2>Curious by nature. Analytical by training.</h2>
+
+        <div class="about-text">
+            <p>
+                I'm a technology and data professional with a background
+                spanning analytics, software development, digital
+                governance, privacy, and law.
+            </p>
+
+            <p>
+                Throughout my career, I've gravitated toward complicated
+                problems that require understanding how things work,
+                identifying opportunities to make them better, and
+                building practical solutions.
+            </p>
+
+            <p>
+                My professional experience includes enterprise-scale
+                digital privacy and compliance, data science, predictive
+                analytics, and technology strategy. Outside of work,
+                I enjoy building software products of my own, from
+                personal finance applications to mobile games.
+            </p>
+
+            <p>
+                I believe good work is about more than checking boxes.
+                It's about understanding the problem, exercising good
+                judgment, and building something that actually works.
+            </p>
+        </div>
+    </section>
+
+    <section id="projects">
+        <p class="section-label">02 / Selected Projects</p>
+        <h2>Things I've built.</h2>
+
+        <div class="projects">
+
+            <article class="project">
+                <h3>Runway</h3>
+                <p>
+                    A privacy-first personal cash-flow forecasting
+                    application. Plan ahead, understand your financial
+                    runway, and make better decisions without connecting
+                    your bank accounts or surrendering your data.
+                </p>
+                <div class="meta">
+                    Android · Personal Finance · Privacy-First Design
+                </div>
+                <a class="project-link"
+                   href="https://rglarson13.github.io/runway-site/">
+                    Explore Runway →
+                </a>
+            </article>
+
+            <article class="project">
+                <h3>Horizon</h3>
+                <p>
+                    A personal financial planning application focused
+                    on long-term projections, net worth, and exploring
+                    how today's decisions shape tomorrow's financial
+                    picture.
+                </p>
+                <div class="meta">
+                    Android · Financial Modeling · Analytics
+                </div>
+                <a class="project-link"
+                   href="https://rglarson13.github.io/horizon-site/">
+                    Explore Horizon →
+                </a>
+            </article>
+
+            <article class="project">
+                <h3>Splat Splat! with my Cat-Gat!</h3>
+                <p>
+                    An arcade game collection featuring a mischievous
+                    black cat and a collection of original minigames.
+                    A creative exercise in game mechanics, design,
+                    development, and a healthy dose of silliness.
+                </p>
+                <div class="meta">
+                    Android · Game Development · Creative Design
+                </div>
+                <a class="project-link"
+                   href="https://rglarson13.github.io/splat-site/">
+                    Explore Splat Splat! →
+                </a>
+            </article>
+
+        </div>
+    </section>
+
+    <section id="experience">
+        <p class="section-label">03 / Professional Background</p>
+        <h2>A little about my experience.</h2>
+
+        <div class="experience-list">
+
+            <div class="experience-item">
+                <div class="date">Technology & Governance</div>
+                <div>
+                    <h3>Digital Compliance & Privacy</h3>
+                    <p>
+                        Leading global digital compliance initiatives,
+                        privacy technology, consent management, and
+                        governance across complex enterprise environments.
+                    </p>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="date">Data & Analytics</div>
+                <div>
+                    <h3>Data Science & Business Intelligence</h3>
+                    <p>
+                        Developing analytical solutions, predictive
+                        models, forecasting systems, and tools that
+                        turn data into actionable insight.
+                    </p>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="date">Law & Education</div>
+                <div>
+                    <h3>Legal Practice & Teaching</h3>
+                    <p>
+                        Legal background with experience teaching
+                        media law and helping students understand
+                        the intersection of law, technology, and society.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="interests">
+        <p class="section-label">04 / Beyond the Résumé</p>
+        <h2>Things that keep me curious.</h2>
+
+        <div class="interests">
+            <span class="interest">Software Development</span>
+            <span class="interest">Data Science</span>
+            <span class="interest">Privacy & Technology</span>
+            <span class="interest">Artificial Intelligence</span>
+            <span class="interest">Personal Finance</span>
+            <span class="interest">Game Development</span>
+            <span class="interest">Law & Public Policy</span>
+            <span class="interest">Teaching & Learning</span>
+        </div>
+    </section>
+
+    <section id="contact">
+        <p class="section-label">05 / Get in Touch</p>
+        <h2>Let's connect.</h2>
+
+        <p class="about-text">
+            Interested in working together, discussing an interesting
+            problem, or just talking technology? Find me here:
+        </p>
+
+        <div class="contact-links">
+            <a href="https://www.linkedin.com/in/rglarson/"
+               target="_blank" rel="noopener noreferrer">
+                LinkedIn →
+            </a>
+
+            <a href="https://github.com/rglarson13"
+               target="_blank" rel="noopener noreferrer">
+                GitHub →
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        © <span id="year"></span> Robert Larson.
+        Built with HTML and CSS. Hosted on GitHub Pages.
+    </footer>
+
+</div>
+
+<script>
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+</script>
+
+</body>
+</html>
